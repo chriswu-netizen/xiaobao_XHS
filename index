@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="博主AI助理·爆款指令大全 — 让AI替你写出能火的笔记。10大赛道黄金指令库，配套专属AI助手小爆。">
+<title>博主AI助理 · 爆款指令大全</title>
+<style>
+/* ========== RESET & BASE ========== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;color:#1A1A1A;background:#FFF;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+img{max-width:100%;display:block}
+
+/* ========== UTILITY ========== */
+.container{max-width:800px;margin:0 auto;padding:0 24px}
+
+/* ========== NAV ========== */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:#FFF;border-bottom:1px solid transparent;transition:border-color .3s ease;height:56px;display:flex;align-items:center}
+.nav.scrolled{border-bottom-color:#1A1A1A}
+.nav .container{display:flex;align-items:center;justify-content:space-between;width:100%}
+.nav-brand{font-size:1rem;font-weight:700;letter-spacing:.5px}
+.nav-links{display:flex;gap:28px}
+.nav-links a{font-size:.85rem;position:relative;padding:4px 0;transition:opacity .2s ease}
+.nav-links a::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:1px;background:#1A1A1A;transition:width .25s ease}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.nav-links a:hover{opacity:.7}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px;z-index:101}
+.hamburger span{display:block;width:22px;height:1.5px;background:#1A1A1A;transition:all .25s ease}
+.hamburger.open span:nth-child(1){transform:rotate(45deg) translate(4.5px,4.5px)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(4.5px,-4.5px)}
+.mobile-menu{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:#FFF;z-index:99;flex-direction:column;align-items:center;justify-content:center;gap:32px;opacity:0;pointer-events:none;transition:opacity .3s ease}
+.mobile-menu.open{opacity:1;pointer-events:auto}
+.mobile-menu a{font-size:1.2rem;font-weight:500}
+
+/* ========== HERO ========== */
+.hero{min-height:100vh;display:flex;align-items:center;padding:80px 0 60px}
+.hero-content{max-width:640px}
+.hero h1{font-size:2.8rem;font-weight:800;line-height:1.25;margin-bottom:16px;letter-spacing:-.5px}
+.hero p{font-size:1.1rem;color:#555;margin-bottom:36px;line-height:1.6}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 28px;font-size:.9rem;font-weight:500;cursor:pointer;border:1px solid #1A1A1A;background:transparent;color:#1A1A1A;transition:all .25s ease;font-family:inherit;white-space:nowrap}
+.btn:hover{background:#1A1A1A;color:#FFF}
+.btn-fill{background:#1A1A1A;color:#FFF}
+.btn-fill:hover{background:transparent;color:#1A1A1A}
+
+/* ========== SECTIONS ========== */
+section{padding:80px 0}
+.section-title{font-size:1.6rem;font-weight:700;margin-bottom:40px;letter-spacing:-.3px}
+.section-subtitle{font-size:1rem;color:#555;margin-bottom:32px;margin-top:-28px}
+
+/* ========== FADE IN UP ========== */
+.fade-up{opacity:0;transform:translateY(24px);transition:opacity .5s ease-out,transform .5s ease-out}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+.fade-up-d1{transition-delay:.05s}
+.fade-up-d2{transition-delay:.1s}
+.fade-up-d3{transition-delay:.15s}
+.fade-up-d4{transition-delay:.2s}
+.fade-up-d5{transition-delay:.25s}
+.fade-up-d6{transition-delay:.3s}
+
+/* ========== FEATURE CARDS ========== */
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feature-card{border:1px solid #1A1A1A;padding:28px 24px;transition:border-width .2s ease}
+.feature-card:hover{border-width:2px}
+.feature-card .emoji{font-size:1.8rem;margin-bottom:12px;display:block}
+.feature-card h3{font-size:.95rem;font-weight:700;margin-bottom:6px}
+.feature-card p{font-size:.85rem;color:#555;line-height:1.5}
+
+/* ========== PRODUCT LIST ========== */
+.product-list{border-top:1px solid #1A1A1A}
+.product-list li{display:flex;align-items:center;gap:14px;padding:18px 0;border-bottom:1px solid #F0F0F0;font-size:.95rem}
+.product-list li .arrow{flex-shrink:0;font-size:.8rem;color:#555;font-weight:600}
+
+/* ========== ACCORDION ========== */
+.accordion{border-top:1px solid #1A1A1A}
+.accordion-item{border-bottom:1px solid #F0F0F0}
+.accordion-header{width:100%;display:flex;align-items:center;justify-content:space-between;padding:18px 0;background:none;border:none;cursor:pointer;font-size:.95rem;font-weight:600;color:#1A1A1A;text-align:left;font-family:inherit;transition:opacity .2s ease}
+.accordion-header:hover{opacity:.7}
+.accordion-arrow{flex-shrink:0;font-size:.7rem;transition:transform .3s ease;margin-left:12px}
+.accordion-item.open .accordion-arrow{transform:rotate(180deg)}
+.accordion-body{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .35s ease}
+.accordion-item.open .accordion-body{max-height:600px;padding-bottom:20px}
+.accordion-body p,.accordion-body ul{margin-bottom:10px;font-size:.9rem;color:#444;line-height:1.65}
+.accordion-body ul{padding-left:20px}
+.accordion-body ul li{margin-bottom:6px;list-style:disc}
+
+/* ========== CATEGORY GRID ========== */
+.cat-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.cat-card{border:1px solid #1A1A1A;padding:24px 12px;text-align:center;cursor:pointer;transition:all .2s ease;font-size:.85rem;font-weight:600}
+.cat-card:hover{border-width:2px}
+.cat-card .emoji{display:block;font-size:1.5rem;margin-bottom:8px}
+
+/* ========== COMMAND SECTION ========== */
+.cmd-section{padding:40px 0;border-bottom:1px solid #F0F0F0}
+.cmd-section:last-child{border-bottom:none}
+.cmd-section h3{font-size:1.3rem;font-weight:700;margin-bottom:28px}
+.cmd-block{position:relative;background:#F9F9F9;border:1px solid #EEE;padding:20px 24px;margin-bottom:20px;transition:border-color .2s ease}
+.cmd-block:hover{border-color:#CCC}
+.cmd-block h4{font-size:.85rem;font-weight:700;margin-bottom:10px;color:#333}
+.cmd-block pre{font-family:"SF Mono","Consolas","Menlo","Courier New",monospace;font-size:.82rem;line-height:1.6;white-space:pre-wrap;word-break:break-word;color:#1A1A1A;margin:0}
+.cmd-copy-btn{position:absolute;top:12px;right:12px;padding:4px 12px;font-size:.75rem;border:1px solid #CCC;background:#FFF;color:#555;cursor:pointer;font-family:inherit;transition:all .2s ease;opacity:0}
+.cmd-block:hover .cmd-copy-btn,.cmd-copy-btn.copied{opacity:1}
+.cmd-copy-btn:hover{background:#1A1A1A;color:#FFF;border-color:#1A1A1A}
+.cmd-copy-btn.copied{background:#1A1A1A;color:#FFF;border-color:#1A1A1A}
+
+/* ========== TABS ========== */
+.tabs{display:flex;gap:0;margin-bottom:24px;border-bottom:1px solid #1A1A1A;overflow-x:auto}
+.tab-btn{padding:10px 20px;font-size:.85rem;background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;color:#888;font-family:inherit;transition:all .25s ease;white-space:nowrap;margin-bottom:-1px}
+.tab-btn:hover{color:#1A1A1A}
+.tab-btn.active{color:#1A1A1A;border-bottom-color:#1A1A1A;font-weight:600}
+.tab-content{display:none;animation:fadeIn .3s ease}
+.tab-content.active{display:block}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.tab-words{display:flex;flex-wrap:wrap;gap:8px}
+.tab-word{font-size:.85rem;padding:6px 14px;border:1px solid #E0E0E0;background:#F9F9F9;white-space:nowrap}
+.tab-tip{margin-top:20px;font-size:.85rem;color:#888;padding:14px;background:#F9F9F9}
+
+/* ========== FAQ ========== */
+.faq-item .accordion-body{padding-bottom:16px}
+.faq-item .accordion-body p{color:#555}
+
+/* ========== COPYRIGHT ========== */
+.copyright-block{display:flex;gap:20px;padding:50px 0;background:#FAFAFA;margin:0 -24px;padding-left:24px;padding-right:24px;border-top:1px solid #EEE;border-bottom:1px solid #EEE}
+.copyright-line{flex-shrink:0;width:1px;background:#1A1A1A;opacity:.25}
+.copyright-content{max-width:600px}
+.copyright-title{font-size:1rem;font-weight:700;color:#1A1A1A;margin-bottom:10px}
+.copyright-text{font-size:.85rem;color:#666;line-height:1.8;margin-bottom:10px}
+.copyright-note{font-size:.78rem;color:#999;line-height:1.8}
+
+/* ========== FOOTER ========== */
+.footer{text-align:center;padding:48px 24px;border-top:1px solid #F0F0F0}
+.footer-main{font-size:.9rem;color:#555;margin-bottom:8px}
+.footer-copy{font-size:.75rem;color:#AAA}
+
+/* ========== RESPONSIVE ========== */
+@media(max-width:768px){
+  .container{padding:0 20px}
+  .hero h1{font-size:2rem}
+  .hero p{font-size:1rem}
+  .feature-grid{grid-template-columns:1fr}
+  .cat-grid{grid-template-columns:repeat(2,1fr)}
+  section{padding:60px 0}
+  .section-title{font-size:1.35rem;margin-bottom:32px}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .mobile-menu{display:flex}
+  .cmd-copy-btn{opacity:1;top:8px;right:8px;padding:3px 10px;font-size:.7rem}
+  .tabs{gap:0}
+  .tab-btn{padding:8px 14px;font-size:.78rem}
+  .copyright-block{padding:30px 0;margin:0 -20px;padding-left:20px;padding-right:20px;gap:14px}
+  .copyright-line{width:.75px}
+  .copyright-text{font-size:.8rem}
+  .copyright-note{font-size:.73rem}
+}
+
+@media(min-width:769px) and (max-width:1024px){
+  .cat-grid{grid-template-columns:repeat(3,1fr)}
+  .feature-grid{grid-template-columns:repeat(3,1fr);gap:12px}
+}
+</style>
+</head>
+<body>
+
+<!-- ========== NAVIGATION ========== -->
+<nav class="nav" id="nav">
+  <div class="container">
+    <a href="#hero" class="nav-brand">博主AI助理</a>
+    <div class="nav-links" id="navLinks">
+      <a href="#hero" class="active">首页</a>
+      <a href="#guide">使用指南</a>
+      <a href="#commands">指令库</a>
+      <a href="#faq">常见问题</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="菜单">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#hero">首页</a>
+  <a href="#guide">使用指南</a>
+  <a href="#commands">指令库</a>
+  <a href="#faq">常见问题</a>
+</div>
+
+<!-- ========== HERO ========== -->
+<section class="hero" id="hero">
+  <div class="container">
+    <div class="hero-content">
+      <h1 class="fade-up">让AI替你写出<br>能火的笔记</h1>
+      <p class="fade-up fade-up-d1">博主AI助理 · 爆款指令大全，配套专属AI助手小爆</p>
+      <div class="hero-btns fade-up fade-up-d2">
+        <a href="#guide" class="btn">查看使用指南</a>
+        <a href="#commands" class="btn btn-fill">浏览指令库</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PRODUCT INTRO ========== -->
+<section id="intro">
+  <div class="container">
+    <h2 class="section-title fade-up">这个产品能帮你做什么</h2>
+    <div class="feature-grid">
+      <div class="feature-card fade-up fade-up-d1">
+        <span class="emoji">📝</span>
+        <h3>不会写标题？</h3>
+        <p>10大赛道黄金指令库，复制即用</p>
+      </div>
+      <div class="feature-card fade-up fade-up-d2">
+        <span class="emoji">🤖</span>
+        <h3>不想自己写？</h3>
+        <p>专属AI助手"小爆"，输入主题直接出稿</p>
+      </div>
+      <div class="feature-card fade-up fade-up-d3">
+        <span class="emoji">📊</span>
+        <h3>笔记数据差？</h3>
+        <p>内置诊断功能，帮你找问题</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PRODUCT CONTENTS ========== -->
+<section id="contents">
+  <div class="container">
+    <h2 class="section-title fade-up">购买后你会收到</h2>
+    <ul class="product-list fade-up fade-up-d1">
+      <li><span class="arrow">→</span>《博主AI助理·爆款指令大全》电子版</li>
+      <li><span class="arrow">→</span>专属AI助手"小爆"一年使用权限</li>
+      <li><span class="arrow">→</span>每月更新的最新提示词（社群内）</li>
+      <li><span class="arrow">→</span>创作者交流社群入口</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ========== USAGE GUIDE ========== -->
+<section id="guide">
+  <div class="container">
+    <h2 class="section-title fade-up">三种使用方式</h2>
+    <div class="accordion fade-up fade-up-d1" id="accordionGuide">
+
+      <div class="accordion-item open">
+        <button class="accordion-header">
+          方式一：使用专属AI助手"小爆"（推荐）
+          <span class="accordion-arrow">▼</span>
+        </button>
+        <div class="accordion-body">
+          <p>打开网盘中的Bot链接，小爆已内置所有爆款公式。点击按钮即可使用：</p>
+          <ul>
+            <li>🔥 <strong>热搜选题</strong> — 不知道写什么？选赛道，帮你找热点</li>
+            <li>📝 <strong>精品笔记定制</strong> — 有选题，一步步量身定制</li>
+            <li>✍️ <strong>生成爆款文案</strong> — 有想法，直接出稿</li>
+            <li>🎯 <strong>定制标题公式</strong> — 系统提升标题能力</li>
+            <li>🔍 <strong>诊断笔记流量</strong> — 笔记数据差？找问题</li>
+            <li>🔍 <strong>拆解笔记</strong> — 看到爆款想学习？贴链接自动分析</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-header">
+          方式二：复制指令到任意AI工具
+          <span class="accordion-arrow">▼</span>
+        </button>
+        <div class="accordion-body">
+          <p>本产品内含的指令，可直接复制到ChatGPT、Claude、Kimi、豆包等任意AI工具中使用。翻到下方指令库，找到你的赛道，复制粘贴即可。</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-header">
+          方式三：学会方法，自己写
+          <span class="accordion-arrow">▼</span>
+        </button>
+        <div class="accordion-body">
+          <p>阅读"爆款标题7大公式"和"违禁词避坑清单"，掌握底层逻辑，你也能独立写出爆款笔记。</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========== COMMAND CATALOG ========== -->
+<section id="commands">
+  <div class="container">
+    <h2 class="section-title fade-up">10大赛道黄金指令库</h2>
+    <div class="cat-grid fade-up fade-up-d1" id="catGrid">
+      <div class="cat-card" data-target="cat-fashion"><span class="emoji">👗</span>穿搭</div>
+      <div class="cat-card" data-target="cat-beauty"><span class="emoji">💄</span>美妆</div>
+      <div class="cat-card" data-target="cat-career"><span class="emoji">💼</span>职场</div>
+      <div class="cat-card" data-target="cat-explore"><span class="emoji">📍</span>探店</div>
+      <div class="cat-card" data-target="cat-baby"><span class="emoji">👶</span>母婴</div>
+      <div class="cat-card" data-target="cat-emotion"><span class="emoji">💕</span>情感</div>
+      <div class="cat-card" data-target="cat-food"><span class="emoji">🍳</span>美食</div>
+      <div class="cat-card" data-target="cat-knowledge"><span class="emoji">📚</span>知识分享</div>
+      <div class="cat-card" data-target="cat-review"><span class="emoji">⭐</span>好物测评</div>
+      <div class="cat-card" data-target="cat-discipline"><span class="emoji">🎯</span>自律打卡</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== COMMAND DETAILS ========== -->
+<section id="cmd-details" style="padding-top:0">
+  <div class="container">
+
+    <!-- 赛道1: 穿搭 -->
+    <div class="cmd-section" id="cat-fashion">
+      <h3>👗 赛道1：穿搭</h3>
+      <div class="cmd-block">
+        <h4>指令1：爆款标题生成</h4>
+        <button class="cmd-copy-btn" data-copy="cmd-fashion-1">复制</button>
+        <pre id="cmd-fashion-1">你是一位小红书穿搭博主。请根据我给出的主题，生成5条爆款标题。
+要求：每条用不同爆款公式，标注公式类型，包含emoji。
+主题：{输入你的穿搭主题}</pre>
+      </div>
+      <div class="cmd-block">
+        <h4>指令2：完整笔记撰写</h4>
+        <button class="cmd-copy-btn" data-copy="cmd-fashion-2">复制</button>
+        <pre id="cmd-fashion-2">你是一位有3万粉丝的小红书穿搭博主。请以"{主题}"为主题，写一篇完整笔记。
+结构：黄金3秒痛点开头 + 穿搭体验 + 单品搭配解析 + 身材类型说明 + 互动引导。
+300-500字，口语化，有温度。</pre>
+      </div>
+      <div class="cmd-block">
+        <h4>指令3：封面拍摄建议</h4>
+        <button class="cmd-copy-btn" data-copy="cmd-fashion-3">复制</button>
+        <pre id="cmd-fashion-3">我的穿搭笔记主题是"{主题}"。请给我3个封面图方案，包含：
+- 拍摄场景（室内/室外/对镜自拍等）
+- 姿势建议
+- 封面文字（吸引点击的标题）
+- 色调方向（暖调/冷调/胶片感等）</pre>
+      </div>
+      <div class="cmd-block">
+        <h4>指令4：一周选题规划</h4>
+        <button class="cmd-copy-btn" data-copy="cmd-fashion-4">复制</button>
+        <pre id="cmd-fashion-4">请根据"{季节/月份}"帮我规划一周穿搭选题，7个选题。
+每个选题标注适合的标题公式，涵盖干货、好物分享、穿搭对比等类型。
+输出格式：周几 | 选题 | 标题公式类型 | 推荐封面风格</pre>
+      </div>
+    </div>
+
+    <!-- 赛道2: 美妆 -->
+    <div class="cmd-section" id="cat-beauty">
+      <h3>💄 赛道2：美妆</h3>
+      <div class="cmd-block">
+        <h4>指令1：爆款标题生成</h4>
+        <button class="cmd-copy-btn" data-copy="cmd-beauty-1">复制</button>
+        <pre id="cmd-beauty-1">你是一位小红书美妆博主。请根据主题生成5条标题。
+要求：突出效果对比或技巧干货，每条标注爆款公式类型，包含emoji。
+主题：{油皮定妆/单眼皮眼妆/早八通勤妆等}</pre>
+      </div>
+      <div class="cmd-block">
+        <h4>指令2：完整笔记撰写</h4>
+        <button class="cmd-copy-btn" data-copy="cmd-beauty-2">复制</button>
+        <pre id="cmd-beauty-2">以"{主题}"写一篇美妆笔记。
+结构：痛点开头 + 产品介绍 + 步骤拆解 + 效果对比 + 互动引导。
+300-500字，突出真实感和实用性。</pre>
+      </div>
+      <div class="cmd-block">
+        <h4>指令3：封面拍摄建议</h4>
+        <button class="cmd-copy-btn" data-copy="cmd-beauty-3">复制</button>
+        <pre id="cmd-beauty-3">为美妆笔记"{主题}"设计封面方案，包含：
+- 拍摄角度（特写/半脸/全脸/产品平铺）
+- 光线建议（自然光/补光灯/环形灯）
+- 封面文字（用哪个爆款公式的标题）
+- 色调（清透感/氛围感/高对比）</pre>
+      </div>
+    </div>
+
+    <!-- 赛道3: 职场 -->
+    <div class="cmd-section" id="cat-career">
+      <h3>💼 赛道3：职场</h3>
+      <div class="cmd-block">
+        <h4>指令1：爆款标题生成</h4>
+        <button class="cmd-copy-btn" data-copy="cmd-career-1">复制</button>
+        <pre id="cmd-career-1">你是一位小红书职场博主。请根据主题生成5条爆款标题。
+要求：每条用不同爆款公式，标注公式类型，包含emoji。
+主题：{面试技巧/职场沟通/薪资谈判/简历优化等}</pre>
+      </div>
+      <div class="cmd-block">
+        <h4>指令2：完整笔记撰写</h4>
+        <button class="cmd-copy-btn" data-copy="cmd-career-2">复制</button>
+        <pre id="cmd-career-2">以"{主题}"写一篇职场笔记。
+结构：职场痛点场景 + 具体方法 + 亲身案例 + 可操作建议 + 互动引导。
+300-500字，专业但不生硬，有温度。</pre>
+      </div>
+      <div class="cmd-block">
+        <h4>指令3：干货清单型笔记</h4>
+        <button class="cmd-copy-btn" data-copy="cmd-career-3">复制</button>
+        <pre id="cmd-career-3">以"{主题}"生成5-10条干货建议清单。
+格式：数字序号 + 每条配2-3句说明。
+要求：具体可执行，不要正确的废话，每条都有实操性。</pre>
+      </div>
+    </div>
+
+    <!-- 赛道4: 探店 -->
+    <div class="cmd-section" id="cat-explore">
+      <h3>📍 赛道4：探店</h3>
+      <div class="cmd-block">
+        <h4>指令1：爆款标题生成</h4>
+        <button class="cmd-copy-btn" data-copy="cmd-explore-1">复制</button>
+        <pre id="cmd-explore-1">你是一位小红书探店博主。请根据主题生成5条爆款标题。
+要求：每条用不同爆款公式，标注公式类型，包含emoji。
+主题：{咖啡店/书店/餐厅/小众打卡地探店}</pre>
+      </div>
+      <div class="cmd-block">
+        <h4>指令2：完整笔记撰写</h4>
+        <button class="cmd-copy-btn" data-copy="cmd-explore-2">复制</button>
+        <pre id="cmd-explore-2">以"{店名}"写一篇探店笔记。
+结构：开头吸引力 + 环境描述 + 特色亮点 + 消费体验 + 实用信息（地址/人均/营业时间）+ 互动引导。
+300-500字，轻松有网感。</pre>
+      </div>
+      <div class="cmd-block">
+        <h4>指令3：打卡文案</h4>
+        <button class="cmd-copy-btn" data-copy="cmd-explore-3">复制</button>
+        <pre id="cmd-explore-3">为"{店名}"写一段100-200字的打卡文案。
+要求：轻松有网感，适合配图发小红书。
+突出氛围感和打卡亮点，不要太商业化的口吻。</pre>
+      </div>
+    </div>
+
+    <!-- 赛道5: 母婴 -->
+    <div class="cmd-section" id="cat-baby">
+      <h3>👶 赛道5：母婴</h3>
+      <div class="cmd-block">
+        <h4>指令1：爆款标题生成</h4>
+        <button class="cmd-copy-btn" data-copy="cmd-baby-1">复制</button>
+        <pre id="cmd-baby-1">你是一位小红书母婴博主。请根据主题生成5条爆款标题。
+要求：每条用不同爆款公式，标注公式类型，包含emoji。
+主题：{宝宝辅食/睡眠训练/早教游戏/产后恢复等}</pre>
+      </div>
+      <div class="cmd-block">
+        <h4>指令2：完整笔记撰写</h4>
+        <button class="cmd-copy-btn" data-copy="cmd-baby-2">复制</button>
+        <pre id="cmd-baby-2">以"{主题}"写一篇母婴笔记。
+结构：育儿痛点 + 个人经验 + 具体方法 + 注意事项 + 互动引导。
+风格温暖不焦虑，300-500字，强调科学养育。</pre>
+      </div>
+      <div class="cmd-block">
+        <h4>指令3：经验分享型笔记</h4>
+        <button class="cmd-copy-btn" data-copy="cmd-baby-3">复制</button>
+        <pre id="cmd-baby-3">以"{主题}"写一篇经验分享笔记，包含：
+- 我的经历和踩过的坑
+- 尝试过的方法（哪些有用哪些没用）
+- 最终有效的方案
+- 给其他妈妈的建议
+300-500字，温暖共情。</pre>
+      </div>
+    </div>
+
+    <!-- 赛道6: 情感 -->
+    <div class="cmd-section" id="cat-emotion">
+      <h3>💕 赛道6：情感</h3>
+      <div class="cmd-block">
+        <h4>指令1：爆款标题生成</h4>
+        <button class="cmd-copy-btn" data-copy="cmd-emotion-1">复制</button>
+        <pre id="cmd-emotion-1">你是一位小红书情感博主。请根据主题生成5条爆款标题。
+要求：每条用不同爆款公式，标注公式类型，包含emoji。
+主题：{恋爱技巧/分手治愈/自我成长/人际关系等}</pre>
+      </div>
+      <div class="cmd-block">
+        <h4>指令2：完整笔记撰写</h4>
+        <button class="cmd-copy-btn" data-copy="cmd-emotion-2">复制</button>
+        <pre id="cmd-emotion-2">以"{主题}"写一篇情感笔记。
+结构：情感场景开头 + 个人感悟 + 观点输出 + 金句收尾 + 互动引导。
+真诚有深度，不鸡汤不烂俗，300-500字。</pre>
+      </div>
+      <div class="cmd-block">
+        <h4>指令3：金句式笔记</h4>
+        <button class="cmd-copy-btn" data-copy="cmd-emotion-3">复制</button>
+        <pre id="cmd-emotion-3">为"{主题}"生成10条温暖治愈的金句。
+要求：每条一句，有画面感和共鸣力，适合图文笔记配图使用。
+风格：温柔但有力量，不空洞。</pre>
+      </div>
+    </div>
+
+    <!-- 赛道7: 美食 -->
+    <div class="cmd-section" id="cat-food">
+      <h3>🍳 赛道7：美食</h3>
+      <div class="cmd-block">
+        <h4>指令1：爆款标题生成</h4>
+        <button class="cmd-copy-btn" data-copy="cmd-food-1">复制</button>
+        <pre id="cmd-food-1">你是一位小红书美食博主。请根据主题生成5条爆款标题。
+要求：每条用不同爆款公式，标注公式类型，包含emoji。
+主题：{空气炸锅食谱/减脂餐/一人食/烘焙等}</pre>
+      </div>
+      <div class="cmd-block">
+        <h4>指令2：完整笔记撰写</h4>
+        <button class="cmd-copy-btn" data-copy="cmd-food-2">复制</button>
+        <pre id="cmd-food-2">以"{菜名}"写一篇美食笔记。
+结构：成品展示开头 + 食材清单 + 步骤说明 + 小技巧 + 口感描述 + 互动引导。
+300-500字，让人看完就想动手做。</pre>
+      </div>
+      <div class="cmd-block">
+        <h4>指令3：食谱卡格式</h4>
+        <button class="cmd-copy-btn" data-copy="cmd-food-3">复制</button>
+        <pre id="cmd-food-3">为"{菜名}"生成一张食谱卡，包含：
+- 📋 食材清单（具体用量）
+- 👨‍🍳 分步说明（每步1-2句话）
+- 💡 关键小技巧（2-3条）
+格式清晰易读，适合直接截图发布。</pre>
+      </div>
+    </div>
+
+    <!-- 赛道8: 知识分享 -->
+    <div class="cmd-section" id="cat-knowledge">
+      <h3>📚 赛道8：知识分享</h3>
+      <div class="cmd-block">
+        <h4>指令1：爆款标题生成</h4>
+        <button class="cmd-copy-btn" data-copy="cmd-knowledge-1">复制</button>
+        <pre id="cmd-knowledge-1">你是一位小红书知识分享博主。请根据主题生成5条爆款标题。
+要求：每条用不同爆款公式，标注公式类型，包含emoji。
+主题：{时间管理/读书笔记/学习方法/思维模型等}</pre>
+      </div>
+      <div class="cmd-block">
+        <h4>指令2：完整笔记撰写</h4>
+        <button class="cmd-copy-btn" data-copy="cmd-knowledge-2">复制</button>
+        <pre id="cmd-knowledge-2">以"{主题}"写一篇知识分享笔记。
+结构：认知颠覆开头 + 核心观点 + 论据/案例 + 实操方法 + 总结金句 + 互动引导。
+300-500字，有干货有价值，让人看完有收获。</pre>
+      </div>
+      <div class="cmd-block">
+        <h4>指令3：书单影单推荐</h4>
+        <button class="cmd-copy-btn" data-copy="cmd-knowledge-3">复制</button>
+        <pre id="cmd-knowledge-3">为"{主题}"生成一份推荐清单。
+每本包含：书名/影名 + 一条推荐理由 + 适合人群。
+数量5-10本/部。
+格式：序号 | 名称 | 推荐理由 | 适合人群</pre>
+      </div>
+    </div>
+
+    <!-- 赛道9: 好物测评 -->
+    <div class="cmd-section" id="cat-review">
+      <h3>⭐ 赛道9：好物测评</h3>
+      <div class="cmd-block">
+        <h4>指令1：爆款标题生成</h4>
+        <button class="cmd-copy-btn" data-copy="cmd-review-1">复制</button>
+        <pre id="cmd-review-1">你是一位小红书测评博主。请根据主题生成5条爆款标题。
+要求：每条用不同爆款公式，标注公式类型，包含emoji。
+主题：{蓝牙耳机/护肤品/家居好物等测评}</pre>
+      </div>
+      <div class="cmd-block">
+        <h4>指令2：完整笔记撰写</h4>
+        <button class="cmd-copy-btn" data-copy="cmd-review-2">复制</button>
+        <pre id="cmd-review-2">以"{产品名}"写一篇测评笔记。
+结构：故事开头 + 产品对比 + 优缺点如实说明 + 购买建议 + 互动引导。
+300-500字，真实客观，不吹不黑。</pre>
+      </div>
+      <div class="cmd-block">
+        <h4>指令3：红黑榜格式</h4>
+        <button class="cmd-copy-btn" data-copy="cmd-review-3">复制</button>
+        <pre id="cmd-review-3">为"{品类}"生成红黑榜。
+格式：
+🔴 红榜（推荐）：
+1. 产品名 — 推荐理由（1-2句）
+2. 产品名 — 推荐理由（1-2句）
+3. 产品名 — 推荐理由（1-2句）
+⚫ 黑榜（避雷）：
+1. 产品名 — 槽点（1-2句）
+2. 产品名 — 槽点（1-2句）</pre>
+      </div>
+    </div>
+
+    <!-- 赛道10: 自律打卡 -->
+    <div class="cmd-section" id="cat-discipline">
+      <h3>🎯 赛道10：自律打卡</h3>
+      <div class="cmd-block">
+        <h4>指令1：爆款标题生成</h4>
+        <button class="cmd-copy-btn" data-copy="cmd-discipline-1">复制</button>
+        <pre id="cmd-discipline-1">你是一位小红书自律博主。请根据主题生成5条爆款标题。
+要求：每条用不同爆款公式，标注公式类型，包含emoji。
+主题：{早起打卡/健身计划/学习打卡/存钱挑战等}</pre>
+      </div>
+      <div class="cmd-block">
+        <h4>指令2：完整笔记撰写</h4>
+        <button class="cmd-copy-btn" data-copy="cmd-discipline-2">复制</button>
+        <pre id="cmd-discipline-2">以"{主题}"写一篇自律分享笔记。
+结构：低谷状态开头 + 转变契机 + 自律方法 + 坚持技巧 + 成果展示 + 鼓励式互动。
+300-500字，真实有力量，激励人心但不鸡血。</pre>
+      </div>
+      <div class="cmd-block">
+        <h4>指令3：30天挑战计划</h4>
+        <button class="cmd-copy-btn" data-copy="cmd-discipline-3">复制</button>
+        <pre id="cmd-discipline-3">为"{挑战主题}"写一份30天挑战计划，包含：
+- 🎯 挑战规则（每天要做什么）
+- 📋 每日任务清单
+- ✅ 打卡方式建议
+- 🎁 阶段性奖励建议
+格式适合直接截图发小红书。</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TITLE FORMULAS ========== -->
+<section id="formulas">
+  <div class="container">
+    <h2 class="section-title fade-up">爆款标题7大公式</h2>
+    <div class="accordion fade-up fade-up-d1" id="accordionFormulas">
+
+      <div class="accordion-item">
+        <button class="accordion-header">
+          1. 痛点共鸣型
+          <span class="accordion-arrow">▼</span>
+        </button>
+        <div class="accordion-body">
+          <p><strong>模板：</strong>[目标人群] + [痛点场景] + [解决方案暗示]</p>
+          <p><strong>示例：</strong>梨形身材别乱穿！这3条裤子我穿完直接哭了</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-header">
+          2. 情绪对立型
+          <span class="accordion-arrow">▼</span>
+        </button>
+        <div class="accordion-body">
+          <p><strong>模板：</strong>[大众认知] + 但我偏偏 + [反向操作]</p>
+          <p><strong>示例：</strong>全网都在推的早C晚A，我用了烂脸了</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-header">
+          3. 干货承诺型
+          <span class="accordion-arrow">▼</span>
+        </button>
+        <div class="accordion-body">
+          <p><strong>模板：</strong>保姆级 + [技能] + [结果承诺]</p>
+          <p><strong>示例：</strong>保姆级修容教程，大脸盘子秒变骨相美女</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-header">
+          4. 身份标签型
+          <span class="accordion-arrow">▼</span>
+        </button>
+        <div class="accordion-body">
+          <p><strong>模板：</strong>[身份标签] + 的 + [独家方法]</p>
+          <p><strong>示例：</strong>30岁职场妈妈的10分钟出门穿搭公式</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-header">
+          5. 猎奇提问型
+          <span class="accordion-arrow">▼</span>
+        </button>
+        <div class="accordion-body">
+          <p><strong>模板：</strong>为什么 + [反常识现象] + ？</p>
+          <p><strong>示例：</strong>为什么有些女生穿优衣库看起来像穿大牌？</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-header">
+          6. 低门槛高回报型
+          <span class="accordion-arrow">▼</span>
+        </button>
+        <div class="accordion-body">
+          <p><strong>模板：</strong>[简单动作] + 就能 + [好结果]</p>
+          <p><strong>示例：</strong>换个发型年轻5岁，方圆脸直接抄作业</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-header">
+          7. 数据背书型
+          <span class="accordion-arrow">▼</span>
+        </button>
+        <div class="accordion-body">
+          <p><strong>模板：</strong>[数字] + [方法] + [效果]</p>
+          <p><strong>示例：</strong>试了100件白T恤，这3件洗完不变形还不透</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========== FORBIDDEN WORDS ========== -->
+<section id="forbidden">
+  <div class="container">
+    <h2 class="section-title fade-up">小红书违禁词避坑清单</h2>
+    <div class="fade-up fade-up-d1">
+      <div class="tabs" id="tabBar">
+        <button class="tab-btn active" data-tab="tab1">绝对化用语</button>
+        <button class="tab-btn" data-tab="tab2">营销敏感词</button>
+        <button class="tab-btn" data-tab="tab3">功效承诺</button>
+        <button class="tab-btn" data-tab="tab4">医疗敏感词</button>
+      </div>
+      <div class="tab-content active" id="tab1">
+        <div class="tab-words">
+          <span class="tab-word">最</span><span class="tab-word">第一</span><span class="tab-word">顶级</span><span class="tab-word">国家级</span><span class="tab-word">唯一</span><span class="tab-word">万能</span><span class="tab-word">纯天然</span><span class="tab-word">绝对</span><span class="tab-word">永久</span><span class="tab-word">独家</span><span class="tab-word">首选</span><span class="tab-word">极致</span><span class="tab-word">无敌</span>
+        </div>
+      </div>
+      <div class="tab-content" id="tab2">
+        <div class="tab-words">
+          <span class="tab-word">价格</span><span class="tab-word">多少钱</span><span class="tab-word">购买</span><span class="tab-word">下单</span><span class="tab-word">淘宝</span><span class="tab-word">微信</span><span class="tab-word">加V</span><span class="tab-word">私信</span><span class="tab-word">联系我</span><span class="tab-word">链接</span><span class="tab-word">店铺</span><span class="tab-word">二维码</span>
+        </div>
+      </div>
+      <div class="tab-content" id="tab3">
+        <div class="tab-words">
+          <span class="tab-word">保证有效</span><span class="tab-word">7天见效</span><span class="tab-word">100%有效</span><span class="tab-word">彻底治愈</span><span class="tab-word">永不反弹</span><span class="tab-word">根治</span>
+        </div>
+      </div>
+      <div class="tab-content" id="tab4">
+        <div class="tab-words">
+          <span class="tab-word">治疗</span><span class="tab-word">治愈</span><span class="tab-word">消炎</span><span class="tab-word">药效</span><span class="tab-word">疗程</span><span class="tab-word">诊断</span><span class="tab-word">处方</span>
+        </div>
+      </div>
+      <div class="tab-tip">💡 写完笔记后，用搜索功能查一遍这些词，避免限流。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FAQ ========== -->
+<section id="faq">
+  <div class="container">
+    <h2 class="section-title fade-up">常见问题</h2>
+    <div class="accordion fade-up fade-up-d1" id="accordionFaq">
+
+      <div class="accordion-item faq-item">
+        <button class="accordion-header">
+          Q1：Bot链接打不开怎么办？
+          <span class="accordion-arrow">▼</span>
+        </button>
+        <div class="accordion-body"><p>检查网络连接，部分网络环境可能需要切换到移动数据。如仍无法打开，请联系客服获取最新链接。</p></div>
+      </div>
+
+      <div class="accordion-item faq-item">
+        <button class="accordion-header">
+          Q2：可以分享Bot链接给朋友吗？
+          <span class="accordion-arrow">▼</span>
+        </button>
+        <div class="accordion-body"><p>不可以。每个链接与购买账号一一绑定，分享会导致他人无法使用，您的账号也可能受限。如需推荐朋友，欢迎分享购买链接。</p></div>
+      </div>
+
+      <div class="accordion-item faq-item">
+        <button class="accordion-header">
+          Q3：Bot能保证我写出爆款吗？
+          <span class="accordion-arrow">▼</span>
+        </button>
+        <div class="accordion-body"><p>Bot提供的是经过验证的爆款公式和高效写作辅助，能大幅提升效率和内容质量。但一篇笔记能否成为爆款，还取决于选题、封面、发布时间、账号权重等综合因素。</p></div>
+      </div>
+
+      <div class="accordion-item faq-item">
+        <button class="accordion-header">
+          Q4：购买后有效期是多久？
+          <span class="accordion-arrow">▼</span>
+        </button>
+        <div class="accordion-body"><p>一年。到期前社群内会提醒续费，续费后可继续使用Bot和获取最新指令更新。</p></div>
+      </div>
+
+      <div class="accordion-item faq-item">
+        <button class="accordion-header">
+          Q5：指令能用于其他AI工具吗？
+          <span class="accordion-arrow">▼</span>
+        </button>
+        <div class="accordion-body"><p>可以。所有指令均为通用格式，可复制到ChatGPT、Claude、Kimi、豆包、文心一言等任意AI工具中使用，效果一致。</p></div>
+      </div>
+
+      <div class="accordion-item faq-item">
+        <button class="accordion-header">
+          Q6：有新的指令更新吗？
+          <span class="accordion-arrow">▼</span>
+        </button>
+        <div class="accordion-body"><p>有。每月1号在社群内发布最新指令更新，涵盖新赛道和优化后的指令模板。购买后请加入社群获取。</p></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========== COPYRIGHT ========== -->
+<section id="copyright">
+  <div class="container" style="max-width:660px">
+    <div class="copyright-block fade-up">
+      <div class="copyright-line"></div>
+      <div class="copyright-content">
+        <p class="copyright-title">⚠️ 版权声明</p>
+        <p class="copyright-text">本网站所有内容，包括但不限于文字、指令、公式、结构设计，均为「小爆的AI小卖铺」原创知识产权。受《中华人民共和国著作权法》保护。未经授权，禁止复制、转载、摘编、镜像或用于任何商业用途。侵权必究，一经发现将采取法律措施维权。</p>
+        <p class="copyright-note">网站内容仅供购买用户参考使用，禁止将指令库、Bot链接以任何形式分享、转售给第三方。如发现违规使用，将永久封禁相关权限。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer">
+  <div class="container">
+    <p class="footer-main">小爆的AI小卖铺 · 让每一篇笔记，都值得被看见</p>
+    <p class="footer-copy">© 2026 小爆的AI小卖铺</p>
+  </div>
+</footer>
+
+<!-- ========== SCRIPTS ========== -->
+<script>
+(function(){
+  'use strict';
+
+  // ====== NAV SCROLL EFFECT ======
+  const nav = document.getElementById('nav');
+  const navLinks = document.querySelectorAll('#navLinks a');
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const mobileLinks = mobileMenu.querySelectorAll('a');
+
+  function onScroll(){
+    const scrolled = window.scrollY > 10;
+    nav.classList.toggle('scrolled', scrolled);
+
+    // Update active nav link
+    const sections = document.querySelectorAll('section[id]');
+    let current = '';
+    sections.forEach(s => {
+      const top = s.offsetTop - 80;
+      if (window.scrollY >= top) current = s.getAttribute('id');
+    });
+    navLinks.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  // ====== MOBILE MENU ======
+  function toggleMenu(){
+    const isOpen = hamburger.classList.contains('open');
+    if(isOpen){
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+      document.body.style.overflow = '';
+    } else {
+      hamburger.classList.add('open');
+      mobileMenu.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+  }
+  hamburger.addEventListener('click', toggleMenu);
+  mobileLinks.forEach(a => {
+    a.addEventListener('click', ()=>{
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+
+  // ====== FADE IN UP (Intersection Observer) ======
+  const fadeEls = document.querySelectorAll('.fade-up');
+  const fadeObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('visible');
+        fadeObserver.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.1, rootMargin:'0px 0px -30px 0px'});
+  fadeEls.forEach(el => fadeObserver.observe(el));
+
+  // ====== ACCORDION ======
+  document.querySelectorAll('.accordion').forEach(acc => {
+    acc.addEventListener('click', function(e){
+      const header = e.target.closest('.accordion-header');
+      if(!header) return;
+      const item = header.parentElement;
+      item.classList.toggle('open');
+    });
+  });
+
+  // ====== TABS ======
+  document.getElementById('tabBar').addEventListener('click', function(e){
+    const btn = e.target.closest('.tab-btn');
+    if(!btn) return;
+    const tabId = btn.getAttribute('data-tab');
+    // Update buttons
+    this.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    // Update contents
+    document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+  });
+
+  // ====== CATEGORY CARD CLICK -> SMOOTH SCROLL ======
+  document.getElementById('catGrid').addEventListener('click', function(e){
+    const card = e.target.closest('.cat-card');
+    if(!card) return;
+    const targetId = card.getAttribute('data-target');
+    const target = document.getElementById(targetId);
+    if(target){
+      target.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+  });
+
+  // ====== COPY BUTTONS ======
+  document.querySelectorAll('.cmd-copy-btn').forEach(btn => {
+    btn.addEventListener('click', function(){
+      const targetId = this.getAttribute('data-copy');
+      const pre = document.getElementById(targetId);
+      if(!pre) return;
+      const text = pre.textContent;
+      navigator.clipboard.writeText(text).then(()=>{
+        const originalText = this.textContent;
+        this.textContent = '已复制';
+        this.classList.add('copied');
+        setTimeout(()=>{
+          this.textContent = originalText;
+          this.classList.remove('copied');
+        }, 1500);
+      }).catch(()=>{
+        // Fallback
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        const originalText = this.textContent;
+        this.textContent = '已复制';
+        this.classList.add('copied');
+        setTimeout(()=>{
+          this.textContent = originalText;
+          this.classList.remove('copied');
+        }, 1500);
+      });
+    });
+  });
+
+})();
+</script>
+
+</body>
+</html>
